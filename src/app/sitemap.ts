@@ -9,7 +9,7 @@ import { SITE_URL } from '@/content/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    '', '/portfolio', '/about', '/expertise', '/ai-integration', '/product', '/3d-experience', '/insight', '/careers', '/contact',
+    '', '/portfolio', '/about', '/expertise', '/ai-integration', '/product', '/insight', '/careers', '/contact',
     ...projects.map(p => `/portfolio/${p.slug}`),
     ...insights.map(t => `/insight/${t.slug}`),
     ...expertise.map(e => `/expertise/${e.slug}`),

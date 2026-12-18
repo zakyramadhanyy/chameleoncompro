@@ -22,3 +22,6 @@ export const cta = {
   text: 'Discuss your goals, explore the right approach, and get practical solutions tailored to your business needs. We help you see the bigger picture, avoid costly mistakes, and move forward with clarity and confidence.',
   action: 'Start a Conversation',
 };
+
+/** The 3D Experience menu item opens this separate site */
+export const EXPERIENCE_3D_URL = 'https://3d-v1.chameleon.co.id/';

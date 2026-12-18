@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { legal } from '@/content/legal';
 import { projects } from '@/content/projects';
-import { social } from '@/content/site';
+import { EXPERIENCE_3D_URL, social } from '@/content/site';
 import { TransitionLink } from './TransitionLink';
 import { useMenuHint } from './useMenuHint';
 
@@ -23,7 +23,7 @@ const groups: { title?: string; items: MenuItem[] }[] = [
   ] },
   { title: 'Services', items: [
     { href: '/expertise', label: 'Expertise', art: 'art-c' },
-    { href: '/3d-experience', label: '3D Experience', art: 'art-l' },
+    { href: EXPERIENCE_3D_URL, label: '3D Experience', art: 'art-l' },
   ] },
   { items: [{ href: '/contact', label: 'Contact', art: 'art-j' }] },
 ];
@@ -73,13 +73,18 @@ export function Header({ open, setOpen }: { open: boolean; setOpen: (open: boole
                 <ul>
                   {group.items.map(item => {
                     const i = order++;
+                    const content = (
+                      <>
+                        {/* Staggered entrance; the hover rule in CSS overrides this delay */}
+                        <span className="t" style={{ transitionDelay: open ? `${0.3 + i * 0.04}s` : undefined }}>{item.label}</span>
+                        {item.count && <span className="i">{item.count}</span>}
+                      </>
+                    );
                     return (
                       <li key={item.href} className={hovered === i ? 'on' : undefined} onMouseEnter={() => setHovered(i)}>
-                        <TransitionLink href={item.href}>
-                          {/* Staggered entrance; the hover rule in CSS overrides this delay */}
-                          <span className="t" style={{ transitionDelay: open ? `${0.3 + i * 0.04}s` : undefined }}>{item.label}</span>
-                          {item.count && <span className="i">{item.count}</span>}
-                        </TransitionLink>
+                        {item.href.startsWith('/')
+                          ? <TransitionLink href={item.href}>{content}</TransitionLink>
+                          : <a href={item.href} target="_blank" rel="noopener">{content}</a>}
                         <span className={`pv ${item.art}`} />
                       </li>
                     );

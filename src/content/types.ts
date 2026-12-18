@@ -16,4 +16,6 @@ export interface Expertise { slug: string; title: string; tagline: string; overv
 
 export interface AiProject { slug: string; title: string; industry: string; client: string; date: string; summary: string; caseStudy: string; art: string }
 
+export interface Role { slug: string; title: string; team: string; location: string; type: string; summary: string; todo: string[]; bring: string[] }
+
 export type LegalPage = [title: string, sections: [heading: string, text: string][]];

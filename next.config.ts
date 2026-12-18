@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { EXPERIENCE_3D_URL } from './src/content/site';
 
 // Earlier URLs, kept working
 const moved: [from: string, to: string][] = [
@@ -14,6 +15,8 @@ const config: NextConfig = {
         { source: `/${from}`, destination: `/${to}`, permanent: true },
         { source: `/${from}/:slug`, destination: `/${to}/:slug`, permanent: true },
       ]),
+      // Lives on its own site; temporary so the address can change
+      { source: '/3d-experience', destination: EXPERIENCE_3D_URL, permanent: false },
       // Studio detail pages were removed
       { source: '/about/:slug', destination: '/about', permanent: true },
       // URLs of the previous chameleon.co.id, so existing links and search results keep working
