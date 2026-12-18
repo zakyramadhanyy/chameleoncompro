@@ -1,5 +1,7 @@
 export const SITE_NAME = 'Chameleon';
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+// On Vercel, falls back to the production domain so canonical links never point at localhost. Server only.
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
+  ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
 export const SITE_TITLE = 'Chameleon | Your Trusted Global IT Partner & Software House';
 export const SITE_DESCRIPTION =
   'Scale your operations with Chameleon. Expert custom web and mobile application development designed to transform your business. Get a free consultation.';

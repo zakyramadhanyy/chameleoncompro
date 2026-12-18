@@ -1,16 +1,24 @@
-export type ProjectCategory = 'Product Development' | 'Custom Loyalty Platform' | 'Visitors and Apps';
+export type ProjectCategory = 'Web & Mobile App' | 'Corporate Website' | 'Company Profile' | 'E-Commerce' | 'Service Platform' | 'Custom Loyalty Platform';
 
 export interface Project {
-  slug: string; name: string; client: string; category: ProjectCategory; year: string; description: string;
+  slug: string; name: string; industry: string; category: ProjectCategory; year: string; description: string;
+  /** Shorter name for the one-line rows on /portfolio */
+  shortName?: string;
+  /** Page title; falls back to `name` */
+  headline?: string;
+  services?: string[];
+  story?: [title: string, text: string][];
   /** Generated artwork shown until `image` is set */
   art: string;
-  /** File in /public, e.g. '/images/portfolio/redefining-light.jpg' */
+  /** Cover in /public, 16:9 */
   image?: string;
+  alt?: string;
+  gallery?: string[];
 }
 
 export type InsightCategory = 'Technology' | 'Product' | 'Maintenance';
 
-export interface Insight { slug: string; title: string; cat: InsightCategory; date: string; summary: string; art: string }
+export interface Insight { slug: string; title: string; cat: InsightCategory; date: string; summary: string; image: string; alt: string }
 
 export interface Expertise { slug: string; title: string; tagline: string; overview: string; features: string[]; art: string }
 

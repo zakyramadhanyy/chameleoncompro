@@ -1,9 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { projectCategories, projects } from '@/content/projects';
 import type { ProjectCategory } from '@/content/types';
-import { Art } from '../blocks/Art';
 import { PageTheme, setHeaderTone } from '../chrome/PageTheme';
 import { TransitionLink } from '../chrome/TransitionLink';
 
@@ -53,7 +53,7 @@ export function WorkIndex() {
               {shown.map(p => (
                 <li key={p.slug} className={active === p.slug ? 'on' : undefined} onMouseEnter={() => enter(p.slug)}>
                   <TransitionLink href={`/portfolio/${p.slug}`}>
-                    <span className="t">{p.name}</span>
+                    <span className="t">{p.shortName ?? p.name}</span>
                     <span className="i">{String(projects.indexOf(p) + 1).padStart(2, '0')}</span>
                     <span className="tags"><span>{p.category}</span></span>
                   </TransitionLink>
@@ -74,11 +74,9 @@ export function WorkIndex() {
           </div>
         </div>
         <div className="work-preview" aria-hidden="true">
-          <Art art={projects[0].art} image={projects[0].image} className={active ? '' : 'on'} />
           {projects.map(p => (
-            <div key={p.slug} className={`art ${p.image ? 'photo' : p.art} ${active === p.slug ? 'on' : ''}`}
-              style={p.image ? { backgroundImage: `url("${p.image}")` } : undefined}>
-              <span className="art-label">{p.client} · {p.year}</span>
+            <div key={p.slug} className={`art ${p.image ? '' : p.art} ${(active ?? shown[0]?.slug) === p.slug ? 'on' : ''}`}>
+              {p.image && <Image src={p.image} alt="" fill sizes="(max-width:900px) 1px, 42vw" style={{ objectFit: 'cover' }} />}
             </div>
           ))}
         </div>

@@ -113,7 +113,7 @@ export function Gallery({ figures, three }: { figures: Figure[]; three?: boolean
   );
 }
 
-export function MetaList({ items }: { items: [term: string, value: string][] }) {
+export function MetaList({ items }: { items: [term: string, value: ReactNode][] }) {
   return <dl className="meta-list fade-up">{items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
 }
 
@@ -131,7 +131,7 @@ export function CallToAction({ eyebrow, heading, text, action }: Partial<typeof 
         </div>
       </div>
       <TransitionLink className="art-wrap" href="/contact" aria-label={copy.action}>
-        <Art art="art-g" /><span className="eyebrow">{copy.action} →</span>
+        <Art art="art-g" image="/images/cta/conversation.webp" /><span className="cta-button">{copy.action} <span aria-hidden="true">→</span></span>
       </TransitionLink>
     </div>
   );

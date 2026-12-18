@@ -19,6 +19,8 @@ const config: NextConfig = {
       { source: '/3d-experience', destination: EXPERIENCE_3D_URL, permanent: false },
       // Studio detail pages were removed
       { source: '/about/:slug', destination: '/about', permanent: true },
+      // Same project, now listed under the client's name
+      { source: '/portfolio/redefining-light-elevating-space', destination: '/portfolio/onna', permanent: true },
       // URLs of the previous chameleon.co.id, so existing links and search results keep working
       { source: '/collaboration', destination: '/contact', permanent: true },
       { source: '/expertise/custom-loyalty-platform-1', destination: '/expertise/custom-loyalty-platform', permanent: true },

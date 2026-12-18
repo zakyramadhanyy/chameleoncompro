@@ -6,7 +6,7 @@ function MarqueeRow({ items, reverse }: { items: typeof partners; reverse?: bool
     <div className={`marquee-row ${reverse ? 'rev' : ''}`}>
       {[...items, ...items].map((p, i) => (
         <div className="logo-tile" key={i} aria-hidden={i >= items.length || reverse}>
-          {p.logo ? <img src={p.logo} alt={p.name} loading="lazy" /> : <i>{p.name}</i>}
+          {p.logo ? <img src={p.logo} alt={p.name} decoding="async" /> : <i>{p.name}</i>}
         </div>
       ))}
     </div>

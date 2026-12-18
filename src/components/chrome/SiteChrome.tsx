@@ -4,7 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Cursor } from './Cursor';
 import { Header } from './Header';
-import { SmoothScroll, scrollToTop } from './SmoothScroll';
+import { SmoothScroll, scrollToHash, scrollToTop } from './SmoothScroll';
 
 type Phase = 'idle' | 'in' | 'cover' | 'out';
 
@@ -35,11 +35,19 @@ export function SiteChrome({ children }: { children: ReactNode }) {
   const previousPath = useRef(pathname);
   const navigating = useRef(false);
   const navigated = useRef(false);
+  /** Section to land on; location.hash is not updated yet when the new route first renders */
+  const pendingHash = useRef('');
 
   const navigate = useCallback((href: string) => {
     if (navigating.current) return;
-    if (href === pathname) { setMenuOpen(false); return; }
+    const [path, hash] = href.split('#');
+    if (path === pathname) {
+      setMenuOpen(false);
+      if (hash && scrollToHash(`#${hash}`)) window.history.replaceState(null, '', href);
+      return;
+    }
     navigating.current = true;
+    pendingHash.current = hash ? `#${hash}` : '';
     navigated.current = true;
     router.prefetch(href);
     setPhase('in');
@@ -55,7 +63,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
     previousPath.current = pathname;
     navigated.current = true;
     setMenuOpen(false);
-    if (navigating.current) { navigating.current = false; scrollToTop(); setPhase('out'); }
+    if (navigating.current) { navigating.current = false; if (!scrollToHash(pendingHash.current, true)) scrollToTop(); setPhase('out'); }
     else setPhase('cover');
   }, [pathname]);
 

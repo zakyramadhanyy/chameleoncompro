@@ -2,9 +2,9 @@ import { TransitionLink } from '@/components/chrome/TransitionLink';
 import { PageTheme } from '@/components/chrome/PageTheme';
 import { RevealScope } from '@/components/motion/RevealScope';
 import { SplitHeading } from '@/components/motion/SplitHeading';
-import { Showreel } from '@/components/pages/Showreel';
+import { HomeOffers } from '@/components/pages/HomeOffers';
 import { Hero } from '@/components/three/Hero';
-import { projects } from '@/content/projects';
+import { home } from '@/content/home';
 
 export default function Home() {
   return (
@@ -13,13 +13,16 @@ export default function Home() {
       <Hero />
       <div className="home-copy">
         <div className="stack">
-          <span className="eyebrow home-eyebrow fade-up">Development • Designing • Loyalty Platform</span>
-          <SplitHeading text="Driving Business Growth Through Smart Technology." />
-          <p className="fade-up">Comprehensive digital solutions for forward-thinking businesses, crafted through a deep, 360° understanding of your business landscape.</p>
-          <TransitionLink className="eyebrow ulink home-cta fade-up" href="/contact">Start a Conversation</TransitionLink>
+          <span className="eyebrow home-eyebrow fade-up">{home.eyebrow}</span>
+          <SplitHeading text={home.heading} />
+          <p className="fade-up">{home.text}</p>
+          <div className="home-actions fade-up">
+            <TransitionLink className="home-primary" href={home.primary.href}>{home.primary.label} <span aria-hidden="true">→</span></TransitionLink>
+            <TransitionLink className="ulink" href={home.secondary.href}>{home.secondary.label}</TransitionLink>
+          </div>
         </div>
       </div>
-      <Showreel project={projects[0]} />
+      <HomeOffers />
     </RevealScope>
   );
 }

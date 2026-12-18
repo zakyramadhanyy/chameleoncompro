@@ -11,10 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     '', '/portfolio', '/about', '/expertise', '/ai-integration', '/product', '/insight', '/careers', '/contact',
     ...projects.map(p => `/portfolio/${p.slug}`),
-    ...insights.map(t => `/insight/${t.slug}`),
     ...expertise.map(e => `/expertise/${e.slug}`),
     ...aiProjects.map(p => `/ai-integration/${p.slug}`),
     ...roles.map(r => `/careers/${r.slug}`),
     ...Object.keys(legal).map(slug => `/${slug}`),
-  ].map(path => ({ url: SITE_URL + path }));
+  ].map((path): MetadataRoute.Sitemap[number] => ({ url: SITE_URL + path }))
+    .concat(insights.map(t => ({ url: `${SITE_URL}/insight/${t.slug}`, lastModified: t.date })));
 }
